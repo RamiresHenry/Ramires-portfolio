@@ -246,18 +246,6 @@
             line-height: 1.8;
         }
 
-        .about-stats {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-top: 2rem;
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            color: #00d4aa;
-        }
-
         /* Timeline */
         .timeline {
             max-width: 800px;
@@ -393,6 +381,78 @@
             padding: 3px 10px;
             border-radius: 15px;
             font-size: 0.75rem;
+        }
+
+        /* Featured Project (single) */
+        .featured-project-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .featured-project-card {
+            background: #111111;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+            max-width: 700px;
+            width: 100%;
+            border: 1px solid rgba(0, 212, 170, 0.25);
+        }
+
+        .featured-project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.2);
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: #00d4aa;
+            color: #0a0a0a;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .featured-project-placeholder {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            padding: 50px;
+            text-align: center;
+        }
+
+        .featured-project-placeholder i {
+            font-size: 4rem;
+            color: #00d4aa;
+        }
+
+        .featured-project-content {
+            padding: 2rem;
+        }
+
+        .featured-project-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #00d4aa;
+        }
+
+        .featured-project-description {
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .featured-project-cta {
+            margin-top: 1.25rem;
+            color: #00d4aa;
+            font-weight: 600;
+            font-size: 0.9rem;
         }
 
         /* Skills */
@@ -639,20 +699,6 @@
                         I specialize in process automation using Python (Pandas, Openpyxl) and creating interactive dashboards in Power BI and Excel. 
                         I'm fluent in English and French, which allows me to work in international environments and collaborate with global teams.
                     </p>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <h3 class="stat-number">3+</h3>
-                            <p class="stat-label">Years Experience</p>
-                        </div>
-                        <div class="stat">
-                            <h3 class="stat-number">3</h3>
-                            <p class="stat-label">Companies</p>
-                        </div>
-                        <div class="stat">
-                            <h3 class="stat-number">3</h3>
-                            <p class="stat-label">Automation Projects</p>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -717,65 +763,35 @@
     <section id="projects" class="projects">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Data analysis and automation projects I've led</p>
+                <h2 class="section-title">Featured Project</h2>
+                <p class="section-subtitle">The most recent project I led — click to see the full story</p>
             </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-placeholder">
+            <div class="featured-project-wrapper">
+                <a href="projeto.html" target="_blank" rel="noopener noreferrer" class="featured-project-card">
+                    <div class="featured-project-placeholder">
                         <i class="fas fa-clock"></i>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Cargo Status Automation</h3>
-                        <p class="project-description">
-                            Automated cargo status updates using Python (Pandas, Openpyxl) to extract data from Sankhya ERP. 
-                            Reduced update time from 4 hours daily to just 10 minutes.
+                    <div class="featured-project-content">
+                        <span class="featured-badge">Most Recent Project</span>
+                        <h3 class="featured-project-title">Cargo Status Automation</h3>
+                        <p class="featured-project-description">
+                            End-to-end automation of cargo status analysis using Python (Pandas, Openpyxl) to extract data from Sankhya ERP. 
+                            What used to take around 4 hours a day was reduced to 10–15 minutes, freeing up time for more strategic work.
                         </p>
                         <div class="project-tech">
                             <span class="tech-tag">Python</span>
                             <span class="tech-tag">Pandas</span>
+                            <span class="tech-tag">Openpyxl</span>
                             <span class="tech-tag">Sankhya</span>
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">Power BI</span>
                             <span class="tech-tag">ETL</span>
                         </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-placeholder">
-                        <i class="fas fa-boxes"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Automated Stock Control System</h3>
-                        <p class="project-description">
-                            Excel-based automated system monitoring zero and minimum stock for 20,000+ products.
-                            Integrated with TOTVS ERP, eliminating manual control inaccuracies.
+                        <p class="featured-project-cta">
+                            Click to view the full project <i class="fas fa-arrow-right"></i>
                         </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Excel</span>
-                            <span class="tech-tag">TOTVS</span>
-                            <span class="tech-tag">VBA</span>
-                            <span class="tech-tag">Inventory</span>
-                        </div>
                     </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-placeholder">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Real-time Production Dashboard</h3>
-                        <p class="project-description">
-                            Interactive Power BI dashboard for real-time monitoring of production, minimum stock levels, and billing.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Power BI</span>
-                            <span class="tech-tag">DAX</span>
-                            <span class="tech-tag">Excel</span>
-                            <span class="tech-tag">Dashboards</span>
-                        </div>
-                    </div>
-                </div>
+                </a>
             </div>
         </div>
     </section>
@@ -828,81 +844,81 @@
         </div>
     </section>
 
-   <!-- Contact Section -->
-<section id="contact" class="contact">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-subtitle">Let's work together on your next data project</p>
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Let's work together on your next data project</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div style="display: flex; align-items: center; gap: 20px; padding: 15px">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email</h3>
+                                <p>ramireshsc@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div style="display: flex; align-items: center; gap: 20px; padding: 15px">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Phone</h3>
+                                <p>+55 34 98425-0502</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div style="display: flex; align-items: center; gap: 20px; padding: 15px">
+                            <div class="contact-icon">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>LinkedIn</h3>
+                                <p>linkedin.com/in/ramires-henrique</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://linkedin.com/in/ramires-henrique" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>  <!-- FECHA contact-info -->
+
+                <!-- FORMULÁRIO FORA DA contact-info -->
+                <form class="contact-form" action="https://formsubmit.co/ramireshsc@gmail.com" method="POST">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="https://ramireshenry.github.io/Ramires-portfolio/obrigado.html">
+                    
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>  <!-- FECHA contact-content -->
         </div>
-        <div class="contact-content">
-            <div class="contact-info">
-                <div class="contact-item">
-                    <div style="display: flex; align-items: center; gap: 20px; padding: 15px">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Email</h3>
-                            <p>ramireshsc@gmail.com</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="contact-item">
-                    <div style="display: flex; align-items: center; gap: 20px; padding: 15px">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Phone</h3>
-                            <p>+55 34 98425-0502</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="contact-item">
-                    <div style="display: flex; align-items: center; gap: 20px; padding: 15px">
-                        <div class="contact-icon">
-                            <i class="fab fa-linkedin"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>LinkedIn</h3>
-                            <p>linkedin.com/in/ramires-henrique</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="social-links">
-                    <a href="https://linkedin.com/in/ramires-henrique" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-                    <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>  <!-- FECHA contact-info -->
-
-            <!-- FORMULÁRIO FORA DA contact-info -->
-            <form class="contact-form" action="https://formsubmit.co/ramireshsc@gmail.com" method="POST">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_next" value="https://ramireshenry.github.io/Ramires-portfolio/obrigado.html">
-                
-                <div class="form-group">
-                    <input type="text" name="name" placeholder="Your Name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" name="email" placeholder="Your Email" required>
-                </div>
-                <div class="form-group">
-                    <input type="text" name="subject" placeholder="Subject" required>
-                </div>
-                <div class="form-group">
-                    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">Send Message</button>
-            </form>
-        </div>  <!-- FECHA contact-content -->
-    </div>
-</section>
+    </section>
             
     <!-- Footer -->
     <footer class="footer">
