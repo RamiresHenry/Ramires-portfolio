@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operational Data Automation & BI | Ramires Henrique</title>
+    <meta name="description" content="Case study: Operational Data Automation and Business Intelligence project using Python, SQL, Power BI and Sankhya ERP.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Top bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 212, 170, 0.2);
+            padding: 1rem 0;
+        }
+
+        .topbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            color: #00d4aa;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s;
+        }
+
+        .back-link:hover {
+            gap: 14px;
+        }
+
+        .topbar-title {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 50px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 212, 170, 0.15);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 212, 170, 0.12);
+            color: #00d4aa;
+            border: 1px solid rgba(0, 212, 170, 0.35);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #00d4aa;
+        }
+
+        .hero-subtitle {
+            color: #cbd5e1;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .hero-tag {
+            background: rgba(0, 212, 170, 0.1);
+            color: #00d4aa;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(0, 212, 170, 0.08);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .section-title i {
+            color: #00d4aa;
+            font-size: 1.4rem;
+        }
+
+        .section-title .num {
+            color: #00d4aa;
+            font-weight: 800;
+        }
+
+        p {
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        strong {
+            color: #ffffff;
+        }
+
+        /* Workflow steps */
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .workflow-step {
+            background: #111111;
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .workflow-step:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 212, 170, 0.15);
+        }
+
+        .workflow-step .step-num {
+            color: #00d4aa;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .workflow-step h4 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .workflow-step p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        /* Lists */
+        .check-list {
+            list-style: none;
+            margin: 1rem 0 0;
+        }
+
+        .check-list li {
+            color: #cbd5e1;
+            padding: 6px 0 6px 30px;
+            position: relative;
+        }
+
+        .check-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #00d4aa;
+            position: absolute;
+            left: 0;
+            top: 6px;
+            font-size: 0.85rem;
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.12), rgba(0, 212, 170, 0.03));
+            border-left: 4px solid #00d4aa;
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: #e2e8f0;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 212, 170, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #111111;
+            min-width: 500px;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(0, 212, 170, 0.1);
+        }
+
+        th {
+            background: rgba(0, 212, 170, 0.1);
+            color: #00d4aa;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #cbd5e1;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td:first-child {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Big metric */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .metric-card {
+            background: #111111;
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #00d4aa;
+            line-height: 1.2;
+        }
+
+        .metric-label {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+        }
+
+        /* Highlights cards */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .highlight-card {
+            background: #111111;
+            border: 1px solid rgba(0, 212, 170, 0.15);
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 212, 170, 0.5);
+        }
+
+        .highlight-card i {
+            color: #00d4aa;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .highlight-card h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-card p {
+            font-size: 0.88rem;
+            margin-bottom: 0;
+        }
+
+        /* Competencies */
+        .competencies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .competency-tag {
+            background: rgba(0, 212, 170, 0.1);
+            color: #00d4aa;
+            padding: 7px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+        }
+
+        /* Tech list */
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .tech-item {
+            background: #111111;
+            border: 1px solid rgba(0, 212, 170, 0.25);
+            padding: 10px 18px;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tech-item i {
+            color: #00d4aa;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 70px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-section p {
+            margin-bottom: 1.75rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 0 0.4rem;
+        }
+
+        .btn-primary {
+            background: #00d4aa;
+            color: #0a0a0a;
+        }
+
+        .btn-primary:hover {
+            background: #00b894;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 2px solid #00d4aa;
+            color: #00d4aa;
+        }
+
+        .btn-secondary:hover {
+            background: #00d4aa;
+            color: #0a0a0a;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #050505;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 212, 170, 0.2);
+        }
+
+        .footer p {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .topbar-title {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </a>
+            <span class="topbar-title">Case Study — Operational Data Automation</span>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <span class="hero-badge">Most Recent Project</span>
+            <h1>Operational Data Automation & <span>Business Intelligence</span></h1>
+            <p class="hero-subtitle">Process Optimization | ETL | Python | SQL | Power BI | ERP Sankhya</p>
+            <div class="hero-tags">
+                <span class="hero-tag">Python</span>
+                <span class="hero-tag">Pandas</span>
+                <span class="hero-tag">OpenPyXL</span>
+                <span class="hero-tag">SQL</span>
+                <span class="hero-tag">Power BI</span>
+                <span class="hero-tag">Sankhya ERP</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Workflow Overview -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-diagram-project"></i> Project Pipeline</h2>
+            <p>An end-to-end workflow built from scratch, evolving from PDF extraction to full ERP integration.</p>
+            <div class="workflow">
+                <div class="workflow-step">
+                    <div class="step-num">STEP 01</div>
+                    <h4>PDF Extraction</h4>
+                    <p>Tabula / Camelot to extract tables from Sankhya ERP reports.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-num">STEP 02</div>
+                    <h4>Data Processing</h4>
+                    <p>Python + Pandas + OpenPyXL to transform and structure data.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-num">STEP 03</div>
+                    <h4>Cloud Storage</h4>
+                    <p>OneDrive + Excel Online to make datasets available.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-num">STEP 04</div>
+                    <h4>SQL Extraction</h4>
+                    <p>SQL queries executed inside the Sankhya environment.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-num">STEP 05</div>
+                    <h4>Business Intelligence</h4>
+                    <p>Power BI powered by structured spreadsheets.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-num">STEP 06</div>
+                    <h4>Final Integration</h4>
+                    <p>Controls and features embedded into the operational environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. Background -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><span class="num">01.</span> Background & Problem Identification</h2>
+            <p>
+                When I joined the company, most operational processes were performed <strong>manually</strong>, with information scattered across different sources and analyses relying heavily on manually retrieving data from the <strong>Sankhya ERP</strong> system.
+            </p>
+            <p>
+                My first priority was to understand how the processes worked, identify bottlenecks, and map the activities required to monitor and control daily operations. Based on this assessment, I began developing different versions of spreadsheets, gradually structuring an integrated workflow in which each activity fed into and complemented the others.
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. Solution Development -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><span class="num">02.</span> Solution Development & Initial Automation</h2>
+            <p>
+                As the control processes evolved, I identified the need to consolidate information from multiple ERP reports. However, there were significant limitations regarding access to the company's technology infrastructure and data tools. Initially, I did not have access to APIs, SQL queries, Power BI, or even the desktop version of Excel.
+            </p>
+            <p>Rather than allowing these limitations to prevent progress, I developed alternative solutions using:</p>
+            <ul class="check-list">
+                <li><strong>Google Colab:</strong> Cloud-based environment for executing Python scripts and data processing workflows.</li>
+                <li><strong>Python:</strong> Used to automate data extraction, transformation, and processing.</li>
+                <li><strong>Tabula / Camelot:</strong> PDF table extraction tools to retrieve structured information from Sankhya ERP reports.</li>
+                <li><strong>Pandas:</strong> Data cleaning, organization, transformation, and analysis.</li>
+                <li><strong>OpenPyXL:</strong> Processing, structuring, and generating Excel spreadsheets.</li>
+                <li><strong>Excel Online:</strong> Making processed datasets available through cloud-based spreadsheets.</li>
+            </ul>
+            <p style="margin-top: 1rem;">
+                The workflow involved extracting PDF reports from Sankhya, retrieving tabular data with Tabula/Camelot, processing it with Python (Pandas + OpenPyXL), then uploading the resulting spreadsheets to OneDrive so they were available through Excel Online. This consolidated the information needed to monitor shipments, identify inconsistencies, and perform operational analyses in a centralized environment.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. Initial Results -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><span class="num">03.</span> Results of the Initial Implementation</h2>
+            <p>
+                Before automation, analyzing the necessary information directly within the ERP system took approximately <strong>4 hours per day</strong>. After implementing automated data processing and structured spreadsheets, this time was reduced to approximately <strong>30 minutes</strong>.
+            </p>
+            <ul class="check-list">
+                <li>Centralized operational information.</li>
+                <li>Significant reduction in manual work.</li>
+                <li>Faster identification of inconsistencies.</li>
+                <li>Standardization of operational controls.</li>
+                <li>More time available to focus on other activities and resolve operational issues.</li>
+            </ul>
+            <div class="highlight-box">
+                <p>The results attracted management's attention, leading to the approval of additional system permissions and resources to further develop the solution.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SQL & Power BI -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><span class="num">04.</span> Technological Evolution: SQL & Power BI</h2>
+            <p>
+                With access to additional resources, I began the second phase of the project, gradually replacing alternative methods with more efficient solutions within the company's existing infrastructure.
+            </p>
+            <p>
+                I gained access to <strong>SQL query capabilities</strong> within the Sankhya ERP environment, allowing me to retrieve more specific and relevant information directly through the system. These queries eliminated unnecessary information and provided more accurate datasets for operational controls.
+            </p>
+            <p>
+                I also started developing <strong>Power BI dashboards</strong>, importing structured Excel spreadsheets as data sources. This enabled more dynamic and organized visualization of operational information and performance indicators.
+            </p>
+            <ul class="check-list">
+                <li>More precise data extraction through SQL queries within Sankhya.</li>
+                <li>Improved data preparation and organization.</li>
+                <li>Structured Excel datasets for Power BI reporting.</li>
+                <li>Development of interactive Power BI dashboards.</li>
+                <li>Improved visualization of operational indicators.</li>
+                <li>Easier monitoring and identification of operational issues.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 5. Process Integration -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><span class="num">05.</span> Process Integration & Optimization</h2>
+            <p>
+                As the project continued to deliver results, I identified additional opportunities for improvement. I presented management with the possibility of further integrating the developed controls into the company's existing operational environment.
+            </p>
+            <p>
+                The proposal involved combining the improvements developed throughout the project — automated queries, reports, dashboards, and operational control functionalities — within the ERP environment. The proposal was approved and implemented.
+            </p>
+            <div class="highlight-box">
+                <p>As a result, a process that initially required <strong>more than four hours of work per day</strong> was reduced to just <strong>10 to 15 minutes of daily monitoring</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Final Results -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><span class="num">06.</span> Final Results & Business Impact</h2>
+            <p>The transformation significantly changed how operational information was accessed, analyzed, and used by the team.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Before</th>
+                            <th>After</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Daily analysis time</td>
+                            <td>4 hours</td>
+                            <td>10–15 minutes</td>
+                        </tr>
+                        <tr>
+                            <td>Process</td>
+                            <td>Mostly manual</td>
+                            <td>Automated and integrated</td>
+                        </tr>
+                        <tr>
+                            <td>Data extraction</td>
+                            <td>Manual ERP reports</td>
+                            <td>PDF extraction and SQL queries</td>
+                        </tr>
+                        <tr>
+                            <td>Data processing</td>
+                            <td>Manual spreadsheet operations</td>
+                            <td>Python automation</td>
+                        </tr>
+                        <tr>
+                            <td>Data visualization</td>
+                            <td>Scattered information</td>
+                            <td>Structured spreadsheets and Power BI dashboards</td>
+                        </tr>
+                        <tr>
+                            <td>Monitoring</td>
+                            <td>Individual ERP consultations</td>
+                            <td>Integrated operational controls</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">93%+</div>
+                    <div class="metric-label">Reduction in daily analysis time</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">~16h</div>
+                    <div class="metric-label">Estimated time saved per week</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">4h → 15min</div>
+                    <div class="metric-label">From manual process to integrated workflow</div>
+                </div>
+            </div>
+
+            <p style="margin-top: 1.5rem;">
+                Beyond the productivity gains, automation allowed the team to redirect more time and resources toward complex activities, problem-solving, performance analysis, and the development of further operational improvements.
+            </p>
+        </div>
+    </section>
+
+    <!-- Technologies -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-tools"></i> Technologies & Tools</h2>
+            <div class="tech-list">
+                <span class="tech-item"><i class="fab fa-python"></i> Python</span>
+                <span class="tech-item"><i class="fas fa-table"></i> Pandas</span>
+                <span class="tech-item"><i class="fas fa-file-excel"></i> OpenPyXL</span>
+                <span class="tech-item"><i class="fas fa-file-pdf"></i> Tabula</span>
+                <span class="tech-item"><i class="fas fa-file-pdf"></i> Camelot</span>
+                <span class="tech-item"><i class="fas fa-code"></i> SQL</span>
+                <span class="tech-item"><i class="fas fa-chart-pie"></i> Power BI</span>
+                <span class="tech-item"><i class="fas fa-cloud"></i> Excel Online</span>
+                <span class="tech-item"><i class="fas fa-cloud-upload-alt"></i> OneDrive</span>
+                <span class="tech-item"><i class="fab fa-google"></i> Google Colab</span>
+                <span class="tech-item"><i class="fas fa-database"></i> Sankhya ERP</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competencies -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-award"></i> Key Competencies Demonstrated</h2>
+            <div class="competencies">
+                <span class="competency-tag">Data Extraction & Transformation (ETL)</span>
+                <span class="competency-tag">PDF Data Extraction</span>
+                <span class="competency-tag">Data Cleaning & Preparation</span>
+                <span class="competency-tag">Python Process Automation</span>
+                <span class="competency-tag">SQL Query Development</span>
+                <span class="competency-tag">Business Intelligence</span>
+                <span class="competency-tag">Dashboard Development</span>
+                <span class="competency-tag">Operational Data Analysis</span>
+                <span class="competency-tag">Process Integration</span>
+                <span class="competency-tag">Workflow Automation</span>
+                <span class="competency-tag">Process Optimization</span>
+                <span class="competency-tag">Problem-Solving</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <section>
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-star"></i> Project Highlights</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <i class="fas fa-unlock"></i>
+                    <h4>1. Overcoming Technical Limitations</h4>
+                    <p>Developed alternative data extraction and processing workflows despite limited access to the company's technology infrastructure.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h4>2. End-to-End Data Processing</h4>
+                    <p>Created a workflow involving PDF table extraction, Python-based data transformation, and structured Excel datasets.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>3. SQL & Business Intelligence</h4>
+                    <p>Expanded the solution through SQL queries within Sankhya and Power BI dashboards using Excel as the data source.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-plug"></i>
+                    <h4>4. Operational Integration</h4>
+                    <p>Contributed to the implementation of integrated controls and functionalities within the company's ERP environment.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h4>5. Measurable Business Results</h4>
+                    <p>Reduced a daily process from more than four hours to approximately 10–15 minutes, significantly improving operational efficiency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-section">
+        <div class="container">
+            <h2>Interested in this project?</h2>
+            <p>Let's talk about how I can help automate and optimize your data processes.</p>
+            <a href="index.html#contact" class="btn btn-primary">Get In Touch</a>
+            <a href="index.html#projects" class="btn btn-secondary">Back to Projects</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Ramires Henrique. All rights reserved.</p>
+            <p>Data Analyst & Logistics Specialist Portfolio</p>
+        </div>
+    </footer>
+
+</body>
+</html>
